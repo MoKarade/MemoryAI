@@ -44,7 +44,7 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false # l'action pose son propre jeton (application Claude)
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       - name: Installer les dépendances
@@ -56,7 +56,7 @@ jobs:
       # Mode agent : seuls les outils listés dans --allowedTools sont permis. Écriture de fichiers et git
       # add/commit/push ajoutés après l'échec du 29/10/2026 (« you haven't granted it yet ») ; le reste de la
       # liste fermée ne change pas (pas de Bash libre, pas de gh autre que pr create).
-      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+      - uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           label_trigger: go
